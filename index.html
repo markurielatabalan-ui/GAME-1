@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        
+        <div class="score-section">
+            <div class="score-card">
+                <p>You</p>
+                <span id="playerScore">0</span>
+            </div>
+            <div class="score-card">
+                <p>Computer</p>
+                <span id="computerScore">0</span>
+            </div>
+            <div class="score-card">
+                <p>Ties</p>
+                <span id="tiesScore">0</span>
+            </div>
+        </div>
+        
+        <div id="result" class="result">Choose your move!</div>
+        
+        <div class="buttons-grid">
+            <button onclick="play('Rock')" class="game-btn">
+                <svg viewBox="0 0 100 100" class="icon">
+                    <circle cx="50" cy="50" r="30" fill="#4a5568" stroke="#2d3748" stroke-width="3"/>
+                    <circle cx="35" cy="35" r="12" fill="#4a5568"/>
+                    <circle cx="65" cy="35" r="12" fill="#4a5568"/>
+                    <ellipse cx="50" cy="65" rx="20" ry="15" fill="#2d3748"/>
+                </svg>
+            </button>
+            <button onclick="play('Paper')" class="game-btn">
+                <svg viewBox="0 0 100 100" class="icon">
+                    <rect x="20" y="25" width="60" height="50" rx="10" fill="#48bb78" stroke="#38a169" stroke-width="3"/>
+                    <rect x="25" y="30" width="50" height="10" fill="#68d391"/>
+                    <path d="M25 75 Q50 85 75 75 L75 70 L25 70 Z" fill="#68d391"/>
+                </svg>
+            </button>
+            <button onclick="play('Scissors')" class="game-btn">
+                <svg viewBox="0 0 100 100" class="icon">
+                    <circle cx="30" cy="30" r="15" fill="#ed8936" stroke="#dd6b20" stroke-width="3"/>
+                    <circle cx="70" cy="30" r="15" fill="#ed8936" stroke="#dd6b20" stroke-width="3"/>
+                    <path d="M20 50 L50 70 L80 50 L50 50 Z" fill="#f6ad55"/>
+                    <circle cx="50" cy="70" r="8" fill="#dd6b20"/>
+                </svg>
+            </button>
+        </div>
+        
+        <button onclick="resetGame()" class="reset-btn">Reset</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

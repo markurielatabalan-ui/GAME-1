@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #6a11cb, #2575fc);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    max-width: 500px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Title */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Score Section */
+.score-section {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.score-card {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    border-radius: 15px;
+    min-width: 80px;
+}
+
+.score-card h3 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.score-card span {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: block;
+}
+
+/* Result Display */
+.result {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.result.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Buttons Grid */
+.buttons-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.game-btn {
+    width: 100px;
+    height: 100px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.game-btn:active {
+    transform: scale(0.95);
+}
+
+.icon {
+    width: 50px;
+    height: 50px;
+}
+
+/* Reset Button */
+.reset-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+}
+
+.reset-btn:hover {
+    background: #ff3742;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .buttons-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-btn {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .score-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Simple Animation for Result */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result.show {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Hover effect for score cards */
+.score-card:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Additional spacing for small screens */
+@media (max-width: 400px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .result {
+        font-size: 1.1rem;
+    }
+}
